@@ -1,0 +1,1471 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oh My Look! — Tienda de Maquillaje, Catálogo y Registro Sin Base de Datos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-pink': '#C89B54',
+        'brand-berry': '#5E1943',
+        'success': '#1E5F5C',
+        'on-success': '#FBF5F0',
+        'light-primary': '#5E1943',
+        'light-on-primary': '#FBF5F0',
+        'light-primary-container': '#7D245A',
+        'light-on-primary-container': '#FBF5F0',
+        'light-secondary': '#1E5F5C',
+        'light-on-secondary': '#FBF5F0',
+        'light-secondary-container': '#D4ECEA',
+        'light-on-secondary-container': '#0E3836',
+        'light-tertiary': '#9C4A3B',
+        'light-on-tertiary': '#FBF5F0',
+        'light-error': '#9B1B2A',
+        'light-on-error': '#FBF5F0',
+        'light-error-container': '#FAD7D9',
+        'light-on-error-container': '#5C0A14',
+        'light-background': '#F7EDE6',
+        'light-on-background': '#24111B',
+        'light-surface': '#FDF5F9',
+        'light-surface-dim': '#F7DCE9',
+        'light-surface-bright': '#FFF9FC',
+        'light-surface-container-lowest': '#FFF9FC',
+        'light-surface-container-low': '#FCEAF3',
+        'light-surface-container': '#FADCEB',
+        'light-surface-container-high': '#F7CFE2',
+        'light-surface-container-highest': '#D4ECEA',
+        'light-on-surface': '#24111B',
+        'light-surface-variant': '#FADCEB',
+        'light-on-surface-variant': '#573D4A',
+        'light-outline': '#7D6270',
+        'light-outline-variant': '#F0C4D9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-swap': '320ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-swap': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-swap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(0.5deg); }
+    }
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-float-hero { animation: floatHero 4.5s ease-in-out infinite; }
+    .animate-marquee { display: flex; width: max-content; animation: marqueeSlide 26s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-hero, .animate-marquee { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Announcement Marquee Bar -->
+  <div class="bg-light-surface-container-high text-light-primary overflow-hidden py-2 border-b border-light-outline-variant">
+    <div class="animate-marquee gap-12 whitespace-nowrap">
+      <span data-design-text-token="label-sm" class="font-body text-label-sm tracking-wide">ENVÍO GRATIS DESDE $799 MXN EN OH MY LOOK! • 310 PRODUCTOS ÚNICOS DISPONIBLES • TEST DE COLOR Y REGISTRO LOCAL •</span>
+      <span data-design-text-token="label-sm" class="font-body text-label-sm tracking-wide">ENVÍO GRATIS DESDE $799 MXN EN OH MY LOOK! • 310 PRODUCTOS ÚNICOS DISPONIBLES • TEST DE COLOR Y REGISTRO LOCAL •</span>
+    </div>
+  </div>
+
+  <!-- Shared Store Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Oh My Look!</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-5">
+        <a href="#galeria-interactiva" class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Galería</span>
+        </a>
+        <a href="#categorias" class="font-body text-label-lg text-light-primary underline underline-offset-4">
+          <span data-design-text-token="label-lg">Catálogo (310)</span>
+        </a>
+        <a href="#test-color" class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Test de Color</span>
+        </a>
+        <a href="#registro-clientes" class="font-body text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Registro</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center relative">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="searchInput" type="search" placeholder="Buscar en 310 productos..." aria-label="Buscar productos" class="pl-10 pr-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface placeholder-light-outline border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 font-body text-body-md w-56">
+        </div>
+
+        <button id="openExpressBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-lg">Pedido Express</span>
+        </button>
+
+        <button id="openCartBtn" type="button" aria-label="Abrir carrito de compras" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-lg">Carrito</span>
+          <span id="cartCountBadge" data-design-text-token="mono-md" class="font-mono text-mono-md px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-primary tabular-nums">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Banner -->
+    <section class="bg-light-surface-container-low border-b border-light-outline-variant py-12 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm border border-light-outline-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">flare</span>
+            Colección Editorial • Personas Reales &amp; Swatches en Vivo
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Tu look más glam en cada tono
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Explora 310 productos únicos en 5 categorías, descubre tu subtono con el Test de Color Pro y guarda tu registro o pedido al instante sin base de datos externa.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#categorias" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-transform duration-state-change hover:bg-light-primary-container active:scale-95">
+              <span data-design-text-token="label-lg">Explorar 310 Productos</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#registro-clientes" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-lg transition-transform duration-state-change hover:opacity-90 active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg">Registrarme Ahora</span>
+            </a>
+          </div>
+
+          <!-- Hero Look Selector -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="setHeroSlide(0)" class="hero-dot w-14 h-14 rounded-lg overflow-hidden border-2 border-light-primary transition-transform hover:scale-105" aria-label="Set de Brochas Glam">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2NuEQWRGOUdbikTFAZ1PstYPvSQhryJGyucrvi8jvUyaapVUdTeUF49wvDfqOdvmoVXuqzqu25W8krWIEXYhFNd4pgsQgT5VFg6a9ws5EjSQzqutaZ-Rw116-sNqruog6dbDt1CZQy2pCwx_ED7bH3ordgU-IePJlFXI1eyIrg5aYsdNKAXYtYdKsrim37KkX41NtkZ9T9XhmzDDnevmd4BpOCsf_9yZbFb7O3QXksF28dw" alt="Set de Brochas Glam" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="setHeroSlide(1)" class="hero-dot w-14 h-14 rounded-lg overflow-hidden border border-light-outline-variant transition-transform hover:scale-105" aria-label="Look Rubor">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCm45ZOzHz2mZfQfeEF_qLrI9NBYJPR8O4Cmfv8KnOo6p-cXQK7NYVJ2Rqo3FoJ0cYToKQ_WQrXFhLP5LD94nU2FpaoigAYOjYJlxfuKJCCNAoQdemNjAaWozYRpu7iXi0q959eQgvdtOR2m883Hx50qii_z9tgsksPByBs5wk2CUDSv_PuPbV9gJCqDYjoqoHjy4ZxIrrfgHS8rYYFUAq7luF5MeCOx18ZKYXaYTPwoTLl" alt="Aplicando rubor" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="setHeroSlide(2)" class="hero-dot w-14 h-14 rounded-lg overflow-hidden border border-light-outline-variant transition-transform hover:scale-105" aria-label="Look Swatches">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDolsGi16CUHDmrLxmyjr6TnH_yl8QrVKWRmg30FU0OZlu69Ogmd33Ijsuu6wAWQQFe13kr8aaoXVXdjnmzUqbEST_fdEGnkECkoR0ebcfy2XnfxpihxAP1ZeltOaTqEFbtSXVCjdbRCrshK1qSPmPY2V_Z0fNRrhm5S8TqMe5Eq-xae23f33nks05_pP0IWkshUtmAjn_WbfeU5bUKhQLb3ysLI7gNAkqQeDOY9xXJYOPG2CyK" alt="Swatches en brazo" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="setHeroSlide(3)" class="hero-dot w-14 h-14 rounded-lg overflow-hidden border border-light-outline-variant transition-transform hover:scale-105" aria-label="Look Labial">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy0xQKoGzx08ibHO0AoDE6UklB7MnCh9uZvlohKPmrPCUNSMfVVpBvh4__4HIHsg92UJ85VwSy0EZkSko5yhv3FNEIJjagCh6UA5lCpb8XhIuljyoIjub17dsN_HfL04v-LQkxm49LCFmCUmKx1F5XS5pLshTinRBCBVzDS-fl18k4S-3cUCD6NSYVr-Wex3FgJO_Ix4Xt7Qz9F7j78K4JyC8yvYt_1k04zZLlkFBgippxCw" alt="Aplicando labial" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="setHeroSlide(4)" class="hero-dot w-14 h-14 rounded-lg overflow-hidden border border-light-outline-variant transition-transform hover:scale-105" aria-label="Look Iluminador">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD61AQoKelao148R6v3aUBj2sqj1VCrcG4Y0EYebXrGrpcLonUVyLWYfsyeH1weTGPUC-B-YV0kWwA0xfkgnjf9iJ2Act9zcC6ahS77Bs_f2H7Y0dc1u337PGIvzOn8pNKsUWyvi0Rga0PipaKqVvhgaKZOqcZKcHtHEIvl-LdQw-dToqymSGXDTBriuedd__EoFQxUF5k474qCf6fdjNQMDg989OUdjAZQ_djc2w7JESE" alt="Aplicando iluminador" class="w-full h-full object-cover">
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="animate-float-hero relative rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest shadow-lg h-80 md:h-96">
+            <img id="heroSlide0" src="https://lh3.googleusercontent.com/aida/ALJJyrB2NuEQWRGOUdbikTFAZ1PstYPvSQhryJGyucrvi8jvUyaapVUdTeUF49wvDfqOdvmoVXuqzqu25W8krWIEXYhFNd4pgsQgT5VFg6a9ws5EjSQzqutaZ-Rw116-sNqruog6dbDt1CZQy2pCwx_ED7bH3ordgU-IePJlFXI1eyIrg5aYsdNKAXYtYdKsrim37KkX41NtkZ9T9XhmzDDnevmd4BpOCsf_9yZbFb7O3QXksF28dw" alt="Set de Brochas Glam Oh My Look!" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100">
+            <img id="heroSlide1" src="https://lh3.googleusercontent.com/aida/ALJJyrCm45ZOzHz2mZfQfeEF_qLrI9NBYJPR8O4Cmfv8KnOo6p-cXQK7NYVJ2Rqo3FoJ0cYToKQ_WQrXFhLP5LD94nU2FpaoigAYOjYJlxfuKJCCNAoQdemNjAaWozYRpu7iXi0q959eQgvdtOR2m883Hx50qii_z9tgsksPByBs5wk2CUDSv_PuPbV9gJCqDYjoqoHjy4ZxIrrfgHS8rYYFUAq7luF5MeCOx18ZKYXaYTPwoTLl" alt="Modelo aplicando rubor Oh My Look!" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0">
+            <img id="heroSlide2" src="https://lh3.googleusercontent.com/aida/ALJJyrDolsGi16CUHDmrLxmyjr6TnH_yl8QrVKWRmg30FU0OZlu69Ogmd33Ijsuu6wAWQQFe13kr8aaoXVXdjnmzUqbEST_fdEGnkECkoR0ebcfy2XnfxpihxAP1ZeltOaTqEFbtSXVCjdbRCrshK1qSPmPY2V_Z0fNRrhm5S8TqMe5Eq-xae23f33nks05_pP0IWkshUtmAjn_WbfeU5bUKhQLb3ysLI7gNAkqQeDOY9xXJYOPG2CyK" alt="Swatches de paleta en brazo" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0">
+            <img id="heroSlide3" src="https://lh3.googleusercontent.com/aida/ALJJyrCy0xQKoGzx08ibHO0AoDE6UklB7MnCh9uZvlohKPmrPCUNSMfVVpBvh4__4HIHsg92UJ85VwSy0EZkSko5yhv3FNEIJjagCh6UA5lCpb8XhIuljyoIjub17dsN_HfL04v-LQkxm49LCFmCUmKx1F5XS5pLshTinRBCBVzDS-fl18k4S-3cUCD6NSYVr-Wex3FgJO_Ix4Xt7Qz9F7j78K4JyC8yvYt_1k04zZLlkFBgippxCw" alt="Modelo aplicando labial velvet" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0">
+            <img id="heroSlide4" src="https://lh3.googleusercontent.com/aida/ALJJyrD61AQoKelao148R6v3aUBj2sqj1VCrcG4Y0EYebXrGrpcLonUVyLWYfsyeH1weTGPUC-B-YV0kWwA0xfkgnjf9iJ2Act9zcC6ahS77Bs_f2H7Y0dc1u337PGIvzOn8pNKsUWyvi0Rga0PipaKqVvhgaKZOqcZKcHtHEIvl-LdQw-dToqymSGXDTBriuedd__EoFQxUF5k474qCf6fdjNQMDg989OUdjAZQ_djc2w7JESE" alt="Modelo aplicando iluminador glow" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0">
+            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+              <span id="heroSlideCaption" data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">Set de Brochas Glam Champán • Colección Principal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Image Gallery Showcase -->
+    <section id="galeria-interactiva" class="max-w-7xl mx-auto px-6 pt-12 pb-6">
+      <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Galería Interactiva de Colecciones
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Pasa el cursor o haz clic en cada tarjeta para alternar entre vista de producto y textura en piel.
+            </p>
+          </div>
+          <button id="toggleAllSwatchesBtn" type="button" class="self-start md:self-auto px-4 py-2 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Alternar Vista Swatch</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="gallery-tile group cursor-pointer rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between" onclick="toggleTileImage(this)">
+            <div class="relative aspect-square overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2zuBKsXTo0tQODiyIRr4FspFBCDVIoyS39h5cb-8opZ57tkhR2LW1FGeJlGrHr-LhJQUkx8fiZ6ZchazenpCR5QKpnpK1HbYMitlajGURBpQk2qp5Ep1nWZd2H2hrkWKKP4HQGzeEDyW9i7c_5SlzJr8KZQ-QVrOPCAn6viTcmWL48lNYMN1X1RTZNbdWsrUECWdowkHHdjQDpjZDmedkHPWQX5t0kX_-19ONIdwxFe0HrA" alt="Set de Brochas" class="tile-img-1 w-full h-full object-cover transition-opacity duration-image-swap ease-image-swap group-hover:opacity-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2NuEQWRGOUdbikTFAZ1PstYPvSQhryJGyucrvi8jvUyaapVUdTeUF49wvDfqOdvmoVXuqzqu25W8krWIEXYhFNd4pgsQgT5VFg6a9ws5EjSQzqutaZ-Rw116-sNqruog6dbDt1CZQy2pCwx_ED7bH3ordgU-IePJlFXI1eyIrg5aYsdNKAXYtYdKsrim37KkX41NtkZ9T9XhmzDDnevmd4BpOCsf_9yZbFb7O3QXksF28dw" alt="Detalle Brochas" class="tile-img-2 absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-image-swap ease-image-swap group-hover:opacity-100 group-hover:scale-105">
+            </div>
+            <div class="p-3 text-center flex flex-col gap-1.5">
+              <p data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">Set de Brochas</p>
+              <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">62 productos únicos</p>
+              <button type="button" onclick="event.stopPropagation(); openCategoryModal(&#39;brochas&#39;)" class="mt-1 w-full py-1.5 px-2 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                Ver información
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-tile group cursor-pointer rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between" onclick="toggleTileImage(this)">
+            <div class="relative aspect-square overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0AgQMsVC2xjIN7itznx66GEWeWxlPIGyjHzP2HwympYe1EyBruAmZVu4tQVM4PhYzeNp06e3GlhzQ_SsBR3Uvyn-5BzxMnbbrSS5T1WKZ56q-EEKZxR6M69W2Z1R3UqHnZEztT559k6cW96kAT81pihPkDem2UV0W9gCklI4E2l7vHQPOInxN5joBtjUU6DR27W7Em2ScmTJTdTe6GyUPXpGZRlMh3ZUGakqxGbgJLpT3JA" alt="Paletas" class="tile-img-1 w-full h-full object-cover transition-opacity duration-image-swap ease-image-swap group-hover:opacity-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDolsGi16CUHDmrLxmyjr6TnH_yl8QrVKWRmg30FU0OZlu69Ogmd33Ijsuu6wAWQQFe13kr8aaoXVXdjnmzUqbEST_fdEGnkECkoR0ebcfy2XnfxpihxAP1ZeltOaTqEFbtSXVCjdbRCrshK1qSPmPY2V_Z0fNRrhm5S8TqMe5Eq-xae23f33nks05_pP0IWkshUtmAjn_WbfeU5bUKhQLb3ysLI7gNAkqQeDOY9xXJYOPG2CyK" alt="Swatches Paletas" class="tile-img-2 absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-image-swap ease-image-swap group-hover:opacity-100 group-hover:scale-105">
+            </div>
+            <div class="p-3 text-center flex flex-col gap-1.5">
+              <p data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">Paletas</p>
+              <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">62 productos únicos</p>
+              <button type="button" onclick="event.stopPropagation(); openCategoryModal(&#39;paletas&#39;)" class="mt-1 w-full py-1.5 px-2 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                Ver información
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-tile group cursor-pointer rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between" onclick="toggleTileImage(this)">
+            <div class="relative aspect-square overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKQaP1UGZ3GPpWLu_gxKVkI6UZ0DzF_ut1SMspcslEiyGJyYiDfIszZFKc_--Ljok5dqe5R-pqNVbza3k1O2Z-GIhiSlhrvJPsidTtk-55Y-WnlsTeedeX0-WH_Q8G7L7w1syAaZ18pDa3y9Q0e4VwMoGTp2Xzmd3JjCV-VPb1qVO3Kt-M-SVzPfSs_aCmhARhvCO_SKfPYoSIDKtbyu0IQmTpECq4TRH2_v5fBvZ_g5GGrAU" alt="Labiales" class="tile-img-1 w-full h-full object-cover transition-opacity duration-image-swap ease-image-swap group-hover:opacity-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy0xQKoGzx08ibHO0AoDE6UklB7MnCh9uZvlohKPmrPCUNSMfVVpBvh4__4HIHsg92UJ85VwSy0EZkSko5yhv3FNEIJjagCh6UA5lCpb8XhIuljyoIjub17dsN_HfL04v-LQkxm49LCFmCUmKx1F5XS5pLshTinRBCBVzDS-fl18k4S-3cUCD6NSYVr-Wex3FgJO_Ix4Xt7Qz9F7j78K4JyC8yvYt_1k04zZLlkFBgippxCw" alt="Swatch Labiales" class="tile-img-2 absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-image-swap ease-image-swap group-hover:opacity-100 group-hover:scale-105">
+            </div>
+            <div class="p-3 text-center flex flex-col gap-1.5">
+              <p data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">Labiales</p>
+              <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">62 productos únicos</p>
+              <button type="button" onclick="event.stopPropagation(); openCategoryModal(&#39;labiales&#39;)" class="mt-1 w-full py-1.5 px-2 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                Ver información
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-tile group cursor-pointer rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between" onclick="toggleTileImage(this)">
+            <div class="relative aspect-square overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrTbB25aAr75ANZAVdpb1DDdILbENSJQHjnKmvvsn9I7QnNOX4E_MgOOO2tJecpcjs0-sXcnQ81SSrSFrKJOwr7c6GBHeyPkw99kM7z5GGdaB0EaTMgPnzFlMekF5S0OM281tlUsEXteyLIDqcTYlfFkEeg1QNn4tlxxvIOBPHM1F7YBr-0v_Ac--0zTRPQm4BxPxDxt1TE6vfAh0bLkQ5cFQGfO47HOHIa1JoYd0ShVC2" alt="Rubores" class="tile-img-1 w-full h-full object-cover transition-opacity duration-image-swap ease-image-swap group-hover:opacity-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCm45ZOzHz2mZfQfeEF_qLrI9NBYJPR8O4Cmfv8KnOo6p-cXQK7NYVJ2Rqo3FoJ0cYToKQ_WQrXFhLP5LD94nU2FpaoigAYOjYJlxfuKJCCNAoQdemNjAaWozYRpu7iXi0q959eQgvdtOR2m883Hx50qii_z9tgsksPByBs5wk2CUDSv_PuPbV9gJCqDYjoqoHjy4ZxIrrfgHS8rYYFUAq7luF5MeCOx18ZKYXaYTPwoTLl" alt="Textura Rubores" class="tile-img-2 absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-image-swap ease-image-swap group-hover:opacity-100 group-hover:scale-105">
+            </div>
+            <div class="p-3 text-center flex flex-col gap-1.5">
+              <p data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">Rubores</p>
+              <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">62 productos únicos</p>
+              <button type="button" onclick="event.stopPropagation(); openCategoryModal(&#39;rubores&#39;)" class="mt-1 w-full py-1.5 px-2 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                Ver información
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-tile group cursor-pointer rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between" onclick="toggleTileImage(this)">
+            <div class="relative aspect-square overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADzsbaKqBvvkpLc9h85P6leFvsrvkqDM_wYFIa7fooH7Qwiq-BvB1dk8ktnrQOHN2rBa8qSjHoTA20KTZ46adaJS33j6FYYWRYq-R5Dyoo-xWC2YNsfHeIva9FRFFPsDtjxFVzJJ-1Uuh2sew1IiU-yR6Ih1XSzn6YkM1wXDwtyGiyS8Rhn2mGiAfWSI01WIhbzx3laJWsJcRTgS16W8R74e4FzGlQ8Q9MTsS6f6Rn66N5Wj2DH0Z5" alt="Iluminadores" class="tile-img-1 w-full h-full object-cover transition-opacity duration-image-swap ease-image-swap group-hover:opacity-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD61AQoKelao148R6v3aUBj2sqj1VCrcG4Y0EYebXrGrpcLonUVyLWYfsyeH1weTGPUC-B-YV0kWwA0xfkgnjf9iJ2Act9zcC6ahS77Bs_f2H7Y0dc1u337PGIvzOn8pNKsUWyvi0Rga0PipaKqVvhgaKZOqcZKcHtHEIvl-LdQw-dToqymSGXDTBriuedd__EoFQxUF5k474qCf6fdjNQMDg989OUdjAZQ_djc2w7JESE" alt="Swatch Iluminadores" class="tile-img-2 absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-image-swap ease-image-swap group-hover:opacity-100 group-hover:scale-105">
+            </div>
+            <div class="p-3 text-center flex flex-col gap-1.5">
+              <p data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">Iluminadores</p>
+              <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">62 productos únicos</p>
+              <button type="button" onclick="event.stopPropagation(); openCategoryModal(&#39;iluminadores&#39;)" class="mt-1 w-full py-1.5 px-2 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors">
+                Ver información
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo Completo (310 Productos) -->
+    <section id="categorias" class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            Catálogo Completo (310 Productos)
+          </h2>
+          <p id="catalogStats" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Mostrando 1–8 de 310 productos • Página 1 de 39
+          </p>
+        </div>
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="todos" class="cat-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-transform duration-state-change active:scale-95">Todos (310)</button>
+          <button type="button" data-cat="brochas" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Set de Brochas (62)</button>
+          <button type="button" data-cat="paletas" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Paletas (62)</button>
+          <button type="button" data-cat="labiales" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Labiales (62)</button>
+          <button type="button" data-cat="rubores" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Rubores (62)</button>
+          <button type="button" data-cat="iluminadores" class="cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">Iluminadores (62)</button>
+        </div>
+      </div>
+
+      <!-- Dynamic 310-Product Grid -->
+      <div id="catalogo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
+
+      <!-- Pagination Controls -->
+      <div class="flex items-center justify-center gap-4 mt-8">
+        <button id="prevPageBtn" type="button" class="px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container disabled:bg-light-surface-dim disabled:text-light-on-surface-variant">
+          Anterior
+        </button>
+        <span id="pageIndicator" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Página 1 de 39</span>
+        <button id="nextPageBtn" type="button" class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container disabled:bg-light-surface-dim disabled:text-light-on-surface-variant">
+          Siguiente
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Test de Color Section -->
+    <section id="test-color" class="bg-light-surface-container-low border-t border-light-outline-variant py-12 px-6">
+      <div class="max-w-5xl mx-auto bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-8 shadow-md">
+        <div class="text-center mb-8">
+          <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm mb-3">Test de Color Pro • Diagnóstico Personalizado</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            Descubre tu Subtono y Rutina Ideal
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-2">
+            Responde 5 preguntas rápidas para obtener tu paleta exacta, productos recomendados y guardar tu Beauty Match sin base de datos.
+          </p>
+        </div>
+
+        <form id="colorTestForm" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <label class="flex flex-col gap-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">1. Color de tus venas</span>
+            <select id="qVenas" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-body text-body-md">
+              <option value="Cálido">Verdosas</option>
+              <option value="Frío">Azuladas o moradas</option>
+              <option value="Neutro">Mezcla de ambas</option>
+              <option value="Oliva">Verde oliva suave</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">2. Joyería favorita</span>
+            <select id="qJoyeria" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-body text-body-md">
+              <option value="Cálido">Oro / Dorado</option>
+              <option value="Frío">Plata / Oro blanco</option>
+              <option value="Neutro">Ambos por igual</option>
+              <option value="Oliva">Bronce / Oro rosa</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">3. Efecto del sol</span>
+            <select id="qSol" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-body text-body-md">
+              <option value="Cálido">Me bronceo fácil</option>
+              <option value="Frío">Me enrojo primero</option>
+              <option value="Neutro">Bronceado suave</option>
+              <option value="Oliva">Tono dorado uniforme</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">4. Tono de piel</span>
+            <select id="qPiel" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-body text-body-md">
+              <option value="Claro">Claro / Porcelana</option>
+              <option value="Medio">Medio / Beige</option>
+              <option value="Bronceado">Bronceado / Canela</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-2 md:col-span-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">5. Acabado que prefieres</span>
+            <select id="qAcabado" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline font-body text-body-md">
+              <option value="Mate">Mate aterciopelado (alta duración)</option>
+              <option value="Luminoso">Luminoso / Dewy (efecto piel fresca)</option>
+              <option value="Natural">Natural satinado (equilibrado)</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="calcMatchBtn" type="button" class="px-6 py-3 rounded-lg bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-transform duration-state-change active:scale-95">
+            <span data-design-text-token="label-lg">Calcular Mi Beauty Match</span>
+          </button>
+        </div>
+
+        <div id="matchResultBox" class="hidden mt-8 p-6 rounded-xl bg-light-surface-container-low border border-light-secondary flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+            <div>
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">
+                Tu subtono ideal es: <span id="matchToneOut" class="underline">Neutro</span>
+              </p>
+              <p id="matchAdviceOut" class="font-body text-body-md text-light-on-surface-variant mt-1"></p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container self-start">
+              ID: <span id="matchIdOut">OML-MATCH-742</span>
+            </span>
+          </div>
+
+          <div>
+            <p class="font-body text-label-lg text-light-on-surface mb-3">Paleta de tonos recomendada para ti:</p>
+            <div id="matchSwatchesOut" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div>
+            <p class="font-body text-label-lg text-light-on-surface mb-3">Productos recomendados según tu resultado:</p>
+            <div id="matchProductsOut" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Guardar Beauty Match Directo (LocalStorage) -->
+          <div class="p-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+            <h3 class="font-headline text-title-lg text-light-primary mb-2">Guardar este Beauty Match en tu Registro Local</h3>
+            <form id="saveBeautyMatchForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="bmNombre" type="text" required placeholder="Nombre(s)" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+              <input id="bmPaterno" type="text" required placeholder="Apellido Paterno" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+              <input id="bmMaterno" type="text" required placeholder="Apellido Materno" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+              <input id="bmTelefono" type="tel" required placeholder="Teléfono (10 dígitos)" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+              <button type="submit" class="sm:col-span-4 py-2.5 px-4 rounded-lg bg-light-secondary text-light-on-secondary font-body text-label-lg hover:opacity-90 transition-opacity">
+                Guardar Beauty Match en Registro Local
+              </button>
+            </form>
+            <p id="bmFeedback" class="hidden mt-2 font-body text-body-md text-light-secondary"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registro de Usuarios & Almacenamiento Local Sin Base de Datos -->
+    <section id="registro-clientes" class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Registration Form -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-6 shadow-sm">
+          <span data-design-text-token="label-sm" class="inline-block px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm mb-3">
+            Registro Sin Base de Datos • Almacenamiento Local
+          </span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary mb-2">
+            Registro de Clientes Oh My Look!
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mb-6">
+            Guarda tus datos de cliente, subtono preferido y teléfono directamente en el navegador sin necesidad de servidor MySQL ni PHP.
+          </p>
+
+          <form id="clientRegisterForm" class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-lg text-light-on-surface">Nombre(s)</span>
+              <input id="regNombre" type="text" required placeholder="Ej. Valeria" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 font-body text-body-md px-3.5 py-2">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-lg text-light-on-surface">Apellido Paterno</span>
+                <input id="regPaterno" type="text" required placeholder="Ej. Mendoza" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 font-body text-body-md px-3.5 py-2">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-lg text-light-on-surface">Apellido Materno</span>
+                <input id="regMaterno" type="text" required placeholder="Ej. Cruz" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 font-body text-body-md px-3.5 py-2">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-lg text-light-on-surface">Subtono Preferido</span>
+                <select id="regSubtono" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3.5 py-2">
+                  <option value="Cálido">Cálido</option>
+                  <option value="Frío">Frío</option>
+                  <option value="Neutro">Neutro</option>
+                  <option value="Oliva">Oliva</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-lg text-light-on-surface">Teléfono</span>
+                <input id="regTelefono" type="tel" required placeholder="55 1234 5678" inputmode="numeric" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 font-body text-body-md px-3.5 py-2">
+              </label>
+            </div>
+
+            <button type="submit" class="mt-2 w-full py-3 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-transform duration-state-change active:scale-95">
+              <span data-design-text-token="label-lg">Guardar Mi Registro</span>
+            </button>
+          </form>
+
+          <div id="regFeedback" class="hidden mt-4 p-3 rounded-lg bg-light-secondary-container text-light-on-secondary-container font-body text-body-md border border-light-secondary"></div>
+        </div>
+
+        <!-- Saved Records Panel -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-light-outline-variant pb-4">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Historial Guardado Localmente
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Consulta clientes registrados, pruebas Beauty Match y pedidos express guardados.
+              </p>
+            </div>
+            <button id="exportJsonBtn" type="button" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container text-light-primary font-body text-label-sm hover:bg-light-surface-container-high transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+              <span>Respaldar JSON</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-tab="clientes" class="reg-tab-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">
+              Clientes (<span id="countClientes">0</span>)
+            </button>
+            <button type="button" data-tab="beautymatch" class="reg-tab-btn px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-sm">
+              Beauty Match (<span id="countMatch">0</span>)
+            </button>
+            <button type="button" data-tab="pedidos" class="reg-tab-btn px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-sm">
+              Pedidos Express (<span id="countPedidos">0</span>)
+            </button>
+          </div>
+
+          <div id="recordsTableContainer" class="overflow-x-auto">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <aside id="cartDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest border-l border-light-outline-variant shadow-2xl flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-light-outline-variant">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Tu Carrito Oh My Look!</h2>
+        <button id="closeCartBtn" type="button" aria-label="Cerrar carrito" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="cartItemsContainer" class="py-4 flex flex-col gap-3 max-h-96 overflow-y-auto"></div>
+    </div>
+
+    <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Total estimado:</span>
+        <span id="cartTotalOut" data-design-text-token="title-lg" class="font-mono text-title-lg text-light-primary tabular-nums">$394.00 MXN</span>
+      </div>
+      <button id="cartGoExpressBtn" type="button" class="w-full text-center py-3 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Apartar en Pedido Express</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Pedido Express Modal -->
+  <div id="expressModal" class="hidden fixed inset-0 z-50 bg-light-primary/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-2xl max-w-xl w-full p-6 md:p-8 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm mb-2">Apartado Rápido • Sin Base de Datos</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Confirmar Pedido Express</h2>
+        </div>
+        <button id="closeExpressModalBtn" type="button" aria-label="Cerrar pedido express" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="expressOrderForm" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-lg text-light-on-surface">Nombre(s)</span>
+          <input id="expNombre" type="text" required placeholder="Ej. Camila" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-lg text-light-on-surface">Apellido Paterno</span>
+            <input id="expPaterno" type="text" required placeholder="Ej. Torres" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-lg text-light-on-surface">Apellido Materno</span>
+            <input id="expMaterno" type="text" required placeholder="Ej. Vega" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-lg text-light-on-surface">Fecha de Entrega</span>
+            <input id="expFecha" type="date" required class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-lg text-light-on-surface">Tipo de Entrega</span>
+            <select id="expTipo" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+              <option value="Sucursal Boutique">Sucursal Boutique</option>
+              <option value="Envío Express">Envío Express a Domicilio</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-lg text-light-on-surface">Teléfono de Contacto</span>
+          <input id="expTelefono" type="tel" required placeholder="55 9876 5432" inputmode="numeric" class="rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-body-md px-3 py-2">
+        </label>
+
+        <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface">Total del carrito actual:</span>
+          <span id="expressTotalOut" class="font-mono text-title-md text-light-primary tabular-nums">$394.00 MXN</span>
+        </div>
+
+        <button type="submit" class="w-full py-3 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors">
+          Confirmar Pedido Express
+        </button>
+      </form>
+      <div id="expressFeedback" class="hidden p-3 rounded-lg bg-light-secondary-container text-light-on-secondary-container font-body text-body-md border border-light-secondary"></div>
+    </div>
+  </div>
+
+  <!-- Quick Product Window -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-light-primary/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-2xl max-w-3xl w-full p-6 md:p-8 flex flex-col gap-6">
+      <div class="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+        <div>
+          <span id="modalCatBadge" class="inline-block px-3 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-sm mb-2">Categoría</span>
+          <h2 id="modalTitle" class="font-headline text-headline-md text-light-on-surface">Nombre del Producto</h2>
+          <p id="modalSkuPrice" class="font-mono text-mono-md text-light-primary mt-1">SKU • $0.00 MXN</p>
+        </div>
+        <button id="closeProductModalBtn" type="button" aria-label="Cerrar ventana de producto" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="aspect-square rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <img id="modalMainImg" src="https://lh3.googleusercontent.com/aida/ALJJyrA2zuBKsXTo0tQODiyIRr4FspFBCDVIoyS39h5cb-8opZ57tkhR2LW1FGeJlGrHr-LhJQUkx8fiZ6ZchazenpCR5QKpnpK1HbYMitlajGURBpQk2qp5Ep1nWZd2H2hrkWKKP4HQGzeEDyW9i7c_5SlzJr8KZQ-QVrOPCAn6viTcmWL48lNYMN1X1RTZNbdWsrUECWdowkHHdjQDpjZDmedkHPWQX5t0kX_-19ONIdwxFe0HrA" alt class="w-full h-full object-cover">
+          </div>
+          <button id="modalToggleImgBtn" type="button" class="w-full py-2 px-3 rounded-lg bg-light-surface-container text-light-primary font-body text-label-sm hover:bg-light-surface-container-high">
+            Ver imagen / swatch alternativo
+          </button>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col gap-4">
+          <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <h3 class="font-body text-title-md text-light-primary mb-1">Descripción breve del producto</h3>
+            <p id="modalBriefDesc" class="font-body text-body-md text-light-on-surface-variant leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-light-secondary-container/40 border border-light-secondary">
+            <h3 class="font-body text-title-md text-light-on-surface mb-1">Cómo usarlo (Modo de uso)</h3>
+            <p id="modalHowToUse" class="font-body text-body-md text-light-on-surface leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button id="modalAddCartBtn" type="button" class="flex-1 py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+              Agregar al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Info Window -->
+  <div id="categoryModal" class="hidden fixed inset-0 z-50 bg-light-primary/30 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-2xl max-w-3xl w-full p-6 md:p-8 flex flex-col gap-6">
+      <div class="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-light-surface-container text-light-primary font-body text-label-sm mb-2">Galería Interactiva • 62 Productos Únicos</span>
+          <h2 id="catModalTitle" class="font-headline text-headline-md text-light-on-surface">Categoría</h2>
+        </div>
+        <button id="closeCategoryModalBtn" type="button" aria-label="Cerrar información de categoría" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="aspect-square rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+            <img id="catModalMainImg" src="https://lh3.googleusercontent.com/aida/ALJJyrA2zuBKsXTo0tQODiyIRr4FspFBCDVIoyS39h5cb-8opZ57tkhR2LW1FGeJlGrHr-LhJQUkx8fiZ6ZchazenpCR5QKpnpK1HbYMitlajGURBpQk2qp5Ep1nWZd2H2hrkWKKP4HQGzeEDyW9i7c_5SlzJr8KZQ-QVrOPCAn6viTcmWL48lNYMN1X1RTZNbdWsrUECWdowkHHdjQDpjZDmedkHPWQX5t0kX_-19ONIdwxFe0HrA" alt class="w-full h-full object-cover">
+          </div>
+          <button id="catModalToggleImgBtn" type="button" class="w-full py-2 px-3 rounded-lg bg-light-surface-container text-light-primary font-body text-label-sm hover:bg-light-surface-container-high">
+            Alternar imagen / swatch de categoría
+          </button>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col gap-4">
+          <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <h3 class="font-body text-title-md text-light-primary mb-1">Qué incluye esta categoría</h3>
+            <p id="catModalDesc" class="font-body text-body-md text-light-on-surface-variant leading-relaxed"></p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-light-secondary-container/40 border border-light-secondary">
+            <h3 class="font-body text-title-md text-light-on-surface mb-1">Cómo usar y elegir tus tonos</h3>
+            <p id="catModalUsage" class="font-body text-body-md text-light-on-surface leading-relaxed"></p>
+          </div>
+
+          <button id="catModalExploreBtn" type="button" class="w-full py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+            Ver los 62 productos de esta categoría
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Store Footer -->
+  <footer class="bg-light-surface-container-high border-t border-light-outline-variant py-8 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Oh My Look!</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tienda de maquillaje en línea • 310 productos • HTML, CSS y JavaScript 100% funcional</p>
+      </div>
+      <div class="flex flex-wrap gap-6">
+        <a href="#categorias" class="font-body text-body-md text-light-on-surface hover:text-light-primary">Catálogo</a>
+        <a href="#test-color" class="font-body text-body-md text-light-on-surface hover:text-light-primary">Test de Color</a>
+        <a href="#registro-clientes" class="font-body text-body-md text-light-on-surface hover:text-light-primary">Registro Local</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="3833efe5cee1c019===../../images/cat_brochas.jpg|||5fd4c7a847a9dbe3===../../images/prod_brochas_2.jpg|||27ee1b0fbf0b96e3===../../images/prod_brochas_3.jpg|||7026d9d866ec428a===../../images/prod_brochas_4.jpg|||3e882164b05bf341===../../images/hero_brochas.jpg|||823c309aae4641bd===../../images/cat_paletas.jpg|||53337bfea0dd5704===../../images/prod_paletas_2.jpg|||fe013cecbcb8d3c4===../../images/prod_paletas_3.jpg|||533174493fe1ffca===../../images/prod_paletas_4.jpg|||d718332a245fc096===../../images/hero_swatches.jpg|||b4c20b28d97cd74b===../../images/cat_labiales.jpg|||65efb07cb4e7dbe5===../../images/prod_labiales_2.jpg|||bfa7b2ab0f0e8e77===../../images/prod_labiales_3.jpg|||5b9c4adddb7a6a81===../../images/prod_labiales_4.jpg|||82da9c625a9de383===../../images/hero_labial.jpg|||2a5340f078ae5ac4===../../images/cat_rubores.jpg|||0367ab105675635d===../../images/prod_rubores_2.jpg|||7f2284d2a7995070===../../images/prod_rubores_3.jpg|||3c7a6bc931b52cf2===../../images/prod_rubores_4.jpg|||9513081b61d12113===../../images/hero_rubor.jpg|||379a258b5c81f6e7===../../images/cat_iluminadores.jpg|||3a789476ad52e056===../../images/prod_iluminadores_2.jpg|||e25074bc607f8671===../../images/prod_iluminadores_3.jpg|||b8cf14a39b7fb8cd===../../images/prod_iluminadores_4.jpg|||00fee8000e4d1fa5===../../images/hero_glow.jpg|||3833efe5cee1c019===../../images/cat_brochas.jpg|||3e882164b05bf341===../../images/hero_brochas.jpg|||823c309aae4641bd===../../images/cat_paletas.jpg|||d718332a245fc096===../../images/hero_swatches.jpg|||b4c20b28d97cd74b===../../images/cat_labiales.jpg|||82da9c625a9de383===../../images/hero_labial.jpg|||2a5340f078ae5ac4===../../images/cat_rubores.jpg|||9513081b61d12113===../../images/hero_rubor.jpg|||379a258b5c81f6e7===../../images/cat_iluminadores.jpg|||00fee8000e4d1fa5===../../images/hero_glow.jpg">
+    // Safe Storage Helper (works in browser localStorage and sandboxed iframes)
+    const MEMORY_STORE = {};
+    function safeGet(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return MEMORY_STORE[key] !== undefined ? MEMORY_STORE[key] : fallback;
+      }
+    }
+    function safeSet(key, val) {
+      MEMORY_STORE[key] = val;
+      try {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        // Fallback already stored in MEMORY_STORE
+      }
+    }
+
+    // 310-product catalog with 25 distinct generated images (5 unique images per category, interleaved so no page repeats)
+    const CAT_IMAGES = {
+      brochas: ['https://lh3.googleusercontent.com/aida/ALJJyrA2zuBKsXTo0tQODiyIRr4FspFBCDVIoyS39h5cb-8opZ57tkhR2LW1FGeJlGrHr-LhJQUkx8fiZ6ZchazenpCR5QKpnpK1HbYMitlajGURBpQk2qp5Ep1nWZd2H2hrkWKKP4HQGzeEDyW9i7c_5SlzJr8KZQ-QVrOPCAn6viTcmWL48lNYMN1X1RTZNbdWsrUECWdowkHHdjQDpjZDmedkHPWQX5t0kX_-19ONIdwxFe0HrA', 'https://lh3.googleusercontent.com/aida/ALJJyrBcpPDgb0j5o6eb4H8Hjc9feq_6SzZBDfBwhB1zrBXcE63W68R0qiWEz5b9WGbZK3V0a4eXqaw1Kbb3GJJxPM-kEq6d3dXvzv3d7dVVPpiR8BjAinXY92MKWcIFdOSs-vbXZRBmmvHHVMhGnAjOJuLdJr_hO_39XZiLka5VNJqbWTiq0WSXJaDWgle8dugk3HRlUJwlARoLs5OQmW50hG97DM5158iKFCOxX2D-SqyZziY0FP3YZw', 'https://lh3.googleusercontent.com/aida/ALJJyrCChKojM1yFnnHzkqAZOUuxB430PTmMEfAc3k5zCJmlrWXGeOYYax6d0eZGvBYsiuxr9PnGN_P5SLsERDjZbENBjzOi9vj30fa01vLHBL-qLLgrbaRj4kPXYBJuMsClDAK02hfjHi3ehrRrCfN71WRiAk46CEOpIOThPH68EXYDqPcqgxVFgQWA0IxeitbkPCSgAQ4KrvDgZ2qbWn0WN3f2funNrJo5uKtUm9PjD14f3aueR8Ug', 'https://lh3.googleusercontent.com/aida/ALJJyrDFpMtH8ArN9ScUOXIJxANGAvL-zKhYDtDt7tPEU39grkg7HiwUiWyh-e3aXsTy-LlzYh2x8BgBMCsOEoA8HKiHrbjvoY6uMW_1GdkMb-cpgCvCouzwbHsCEy-3iUmRxx7TNu60C2SazUe0AwAL0ClIAO9QGcKHq6UHwyyAKscadwazpnRP5do1I2mnoGEcKR-BlmuAPHroHgBDrfE-T8YCoqa80vF0p0bPUJsreAhCCoq_bFdHnA', 'https://lh3.googleusercontent.com/aida/ALJJyrB2NuEQWRGOUdbikTFAZ1PstYPvSQhryJGyucrvi8jvUyaapVUdTeUF49wvDfqOdvmoVXuqzqu25W8krWIEXYhFNd4pgsQgT5VFg6a9ws5EjSQzqutaZ-Rw116-sNqruog6dbDt1CZQy2pCwx_ED7bH3ordgU-IePJlFXI1eyIrg5aYsdNKAXYtYdKsrim37KkX41NtkZ9T9XhmzDDnevmd4BpOCsf_9yZbFb7O3QXksF28dw'],
+      paletas: ['https://lh3.googleusercontent.com/aida/ALJJyrD0AgQMsVC2xjIN7itznx66GEWeWxlPIGyjHzP2HwympYe1EyBruAmZVu4tQVM4PhYzeNp06e3GlhzQ_SsBR3Uvyn-5BzxMnbbrSS5T1WKZ56q-EEKZxR6M69W2Z1R3UqHnZEztT559k6cW96kAT81pihPkDem2UV0W9gCklI4E2l7vHQPOInxN5joBtjUU6DR27W7Em2ScmTJTdTe6GyUPXpGZRlMh3ZUGakqxGbgJLpT3JA', 'https://lh3.googleusercontent.com/aida/ALJJyrByUqM6CTmEeoqVBkWVqM0vINO_1hlN-OXvlaLSjX25sdUvsOoV-khiXlRezAFYgBBMXFnu-wOLDRsMSKQgbMp28j2UHkU-aX_ae8N0B-ZSdTWGL13u2lwZ5d5Hj6iufXojB1aUNUL0jxsuaOHnuHw0_8osoxn2G9pbqPKhC9Brll3-a-K4CylMFWlLnvGD4cz3vHZMWHcK-spx06pD6zWqW_BfrWeA6HC9ksinEENq8bRH6ABJMg', 'https://lh3.googleusercontent.com/aida/ALJJyrDf-joAWo8m6_QE5CHfbqQEFeRNwcXJcE149DL5dlVrqvkwVIcdxyL9eypkZnaflyUgiVcRawXBOoF7HtW2ZLjX7ziJDVHiS6tkmlqQm0kOHkJ_LO__3qCgRnv4TdUivx2h2O0jewh0SV8llyJmws6GReV13oSsNBKW9x0E9ng-SqBinquoTxlR7o0b87WnQV8ZZmVbf6cW9b_aKAd-Oum3lenLM1n6ICC9WK2gCDQrA-pDv028ww', 'https://lh3.googleusercontent.com/aida/ALJJyrCa8iareqQYw523U8jctLan_91zz0v4CpaCUw7ft1lBJmfcwwh-NiQjily7n5HbwXh42XeSsIBv9ffvGac8JOir58hGOeO_ndWCH1BjMTGfqkIEujDEInMaIqt2oq7-9X2pJp0iEyyyR-wLJ6lPrz_Gy38IaTblBkSL2AY5sPlhIR9ufYUn9-vQpPm3KtVrA0TzMfk7xUgoFW6QCtTw2lgl-xeqpBSVvPGdS18s6zMZLUOtMfEj2g', 'https://lh3.googleusercontent.com/aida/ALJJyrDolsGi16CUHDmrLxmyjr6TnH_yl8QrVKWRmg30FU0OZlu69Ogmd33Ijsuu6wAWQQFe13kr8aaoXVXdjnmzUqbEST_fdEGnkECkoR0ebcfy2XnfxpihxAP1ZeltOaTqEFbtSXVCjdbRCrshK1qSPmPY2V_Z0fNRrhm5S8TqMe5Eq-xae23f33nks05_pP0IWkshUtmAjn_WbfeU5bUKhQLb3ysLI7gNAkqQeDOY9xXJYOPG2CyK'],
+      labiales: ['https://lh3.googleusercontent.com/aida/ALJJyrBKQaP1UGZ3GPpWLu_gxKVkI6UZ0DzF_ut1SMspcslEiyGJyYiDfIszZFKc_--Ljok5dqe5R-pqNVbza3k1O2Z-GIhiSlhrvJPsidTtk-55Y-WnlsTeedeX0-WH_Q8G7L7w1syAaZ18pDa3y9Q0e4VwMoGTp2Xzmd3JjCV-VPb1qVO3Kt-M-SVzPfSs_aCmhARhvCO_SKfPYoSIDKtbyu0IQmTpECq4TRH2_v5fBvZ_g5GGrAU', 'https://lh3.googleusercontent.com/aida/ALJJyrBkZ4LMUgxztVBZbtvf8IlgoQAPyUcd_WKq5yDHTKBwxhkCagFOj5XNQGsWnOSSE9JvX3zgyIP6u8nPKFSE_LlfskQNkVY72d4pHzH7DkWI7_l4TkqEqwxgStLD_ISunuREt63TaQof2GsEjHGuSAqNrPDcrJv4ZTpWBWky8gox9Q3h4OQsY87lPkHD0OA1f56abGVKmL5Sr-DGk18Sb765Am0YKvwDoLj1WYPpLmGpCdh9kqe-0INu', 'https://lh3.googleusercontent.com/aida/ALJJyrBDTKNnYNYikQ6fvReSDqcP3Agwf1rnKQMcyxHEbUkMeUNhmO3YGDF8Tqao8xjIUB0KQHdwWNdgyLg8WD-Vzs6ZKRmCA5MfdOJyZmXK8Kl-fGqkamdvhcQ37qWUO_A8nw-ZD03dm84V8RWkWRMwOoKxaVKtx0qO2HL5JV6abkbrJ4Ccl5dJXFyk-1b5bmzTlUIYcC54ACM5UwGOOL2VUiImsZA2nNx6bGPp7mfPUangh6LNsAxKO58', 'https://lh3.googleusercontent.com/aida/ALJJyrCon3CYhyU7zAZyv_cIrgLfHuDF4I_WPoMXCoF5BRwNrXAhsZ0Z_f5W5xfTUaUwXi_YkW6XwTCHPT-XHEmV4wbyb7yLxNEd9cqaQTeEUpFL-ctfKJlv-WXcYNq1rshjHfieTmeGSjEqq6oTvxjdnFSKvOqpxTyWivL-Xk8b8wBMPWV7sgWPFxrGWJOnhnNVZ6pLMtEp3mCyR1nokh29E40bKika0CNkRTxgyhj6Ef_g8ftbrngqhCtd', 'https://lh3.googleusercontent.com/aida/ALJJyrCy0xQKoGzx08ibHO0AoDE6UklB7MnCh9uZvlohKPmrPCUNSMfVVpBvh4__4HIHsg92UJ85VwSy0EZkSko5yhv3FNEIJjagCh6UA5lCpb8XhIuljyoIjub17dsN_HfL04v-LQkxm49LCFmCUmKx1F5XS5pLshTinRBCBVzDS-fl18k4S-3cUCD6NSYVr-Wex3FgJO_Ix4Xt7Qz9F7j78K4JyC8yvYt_1k04zZLlkFBgippxCw'],
+      rubores: ['https://lh3.googleusercontent.com/aida/ALJJyrDrTbB25aAr75ANZAVdpb1DDdILbENSJQHjnKmvvsn9I7QnNOX4E_MgOOO2tJecpcjs0-sXcnQ81SSrSFrKJOwr7c6GBHeyPkw99kM7z5GGdaB0EaTMgPnzFlMekF5S0OM281tlUsEXteyLIDqcTYlfFkEeg1QNn4tlxxvIOBPHM1F7YBr-0v_Ac--0zTRPQm4BxPxDxt1TE6vfAh0bLkQ5cFQGfO47HOHIa1JoYd0ShVC2', 'https://lh3.googleusercontent.com/aida/ALJJyrCRP6AEPi225bbmkCgEMf9ZGqMoQPQKBa0GhP1PcjHjg545a2a0fRTQxXkaDA8LaKYe5VZ2j2PTSN8fmGiRnpa0xu8r3BCmKAN11CV4_EfB1We8rayA4d-JuvkpFGaIp9gHMsBxTSmUB774d4VsGUdkWyVhlCRXT-XupJxG6RvrlHR3jPrZLLAi6wMYRCjRiGkZbRPXR0hJpJIoaZkCj55fYH4QQrCP5G3J6MbATYnzHY1X_ahAAA', 'https://lh3.googleusercontent.com/aida/ALJJyrCveWgJ2Qpwu1oqz_TBRIAe-ZgJhG7cvicl8DyD1LX7VGekUh57DV1xOA-YI-SQeM8yYUhHOwrrpnDEH_NK6FRoFxiNyDPvm5qnGYdyhT1ktty_ldisPYSuicRQlgBZ7tUyWgmc_ZjG7Fmbc0U07P_d2b6eCyrod42DY5L3ta-fGq9f-0CYSuFmSosnWsR9VAnnOc25GAcyPeGO26sli3s2SAjp3YrXI7qZYnkdryZ8oaj73INVSA', 'https://lh3.googleusercontent.com/aida/ALJJyrCJ7TfN4ujREhBdvWmkqvlVP0aYQZBWtekjf9746KzTD5TBbSgXcsGVQ_JI77fNCrt52CX_HmM5fAUHjDZGQWpnyBAMF9zLNkF4njw-dSmBTxb3TjVFZnH7JIbuweH82PRXDzJDWsbDr5A704U9oFI-HYS-Eq63JITSzcuLJQm7Bw-Jk5e-I5HBgacmcUq2vVEgm8D4NzB6j9bBlrEYjaohxtzJV69Ry7l36WGIK3Es3XMeFsESUQ', 'https://lh3.googleusercontent.com/aida/ALJJyrCm45ZOzHz2mZfQfeEF_qLrI9NBYJPR8O4Cmfv8KnOo6p-cXQK7NYVJ2Rqo3FoJ0cYToKQ_WQrXFhLP5LD94nU2FpaoigAYOjYJlxfuKJCCNAoQdemNjAaWozYRpu7iXi0q959eQgvdtOR2m883Hx50qii_z9tgsksPByBs5wk2CUDSv_PuPbV9gJCqDYjoqoHjy4ZxIrrfgHS8rYYFUAq7luF5MeCOx18ZKYXaYTPwoTLl'],
+      iluminadores: ['https://lh3.googleusercontent.com/aida/ALJJyrADzsbaKqBvvkpLc9h85P6leFvsrvkqDM_wYFIa7fooH7Qwiq-BvB1dk8ktnrQOHN2rBa8qSjHoTA20KTZ46adaJS33j6FYYWRYq-R5Dyoo-xWC2YNsfHeIva9FRFFPsDtjxFVzJJ-1Uuh2sew1IiU-yR6Ih1XSzn6YkM1wXDwtyGiyS8Rhn2mGiAfWSI01WIhbzx3laJWsJcRTgS16W8R74e4FzGlQ8Q9MTsS6f6Rn66N5Wj2DH0Z5', 'https://lh3.googleusercontent.com/aida/ALJJyrDn5pgo7vLgkpy_owMRsWu-4LZwtoScriu-j8ZMV2pnF3SJlUbtQ-c-3fH3WoFKlH0jgp1nHhf1-Okh8T4QEPkiD5rDT6ep0DnC-xTEbP-ou819Ic2AjlKry_8VA9NX8OKrXCac_0iOVna1oqp07wzq8ndAlG6K47sEL7w0uzMtIP8L_UNlNB4sq1wR5GYC4ddnlRzOd-fprQ6B-2KWzx53uMnH07cYpeuA7CF-MDxQeLcbBwxAnLMG8C3k', 'https://lh3.googleusercontent.com/aida/ALJJyrD7kk6NYqB7tWEsDaCBmEBDXxrrYdzLb5AiBZIML-tpia_xxTkuFAsaAMJXC9EgYnNLrubpwLDJCCwfM6TWPE2Ugu420j224zRT_RngJ-H1vSqdNq7E4A8FvfyTMQpo9Ftlqlyd_O1EDHWGU2R3SY6i1XffzZ4mZg9IvdzrwP4h1vgb3AXJv45U7-gb-1cB1QXgZ1HkhLVvnJE9GDr2Pokuc0pIgkPttxsJYOKvwwmJ8q6v-XYySz8DFxESJg', 'https://lh3.googleusercontent.com/aida/ALJJyrB_X2CUODpvoFrRq-1C4xm1tcEQ0VHzq7g17CAbFF1hgCxfixn8qlDJWMSwpWSFaNnf5yt5FN_S81zc-kwmwhfAdN4ov27hq6HF_Hu7aWG7pj1nC1TDNDrkNOnkRIzZPdHdz0PIdjWTLC-Rhaz2yDrROMZBJb5f2_lLcfrV7E0nGpjbOVjcSg8QeWdXVOTuILMyXQPJGAmcAQcKvruUJUF_J_fH_oUCtDUTTDbNavVKa3zAvTD5C5lntYmC', 'https://lh3.googleusercontent.com/aida/ALJJyrD61AQoKelao148R6v3aUBj2sqj1VCrcG4Y0EYebXrGrpcLonUVyLWYfsyeH1weTGPUC-B-YV0kWwA0xfkgnjf9iJ2Act9zcC6ahS77Bs_f2H7Y0dc1u337PGIvzOn8pNKsUWyvi0Rga0PipaKqVvhgaKZOqcZKcHtHEIvl-LdQw-dToqymSGXDTBriuedd__EoFQxUF5k474qCf6fdjNQMDg989OUdjAZQ_djc2w7JESE']
+    };
+
+    const CATALOG_SEEDS = {
+      brochas: {
+        label: 'Set de Brochas', prefix: 'OML-BRU', basePrice: 189,
+        names: [
+          ['Brocha Kabuki Dome Pro', 'Cabezal denso y redondeado ideal para pulir base líquida o en crema con acabado aerógrafo.', 'Aplica la base en puntos sobre el rostro y difumina con movimientos circulares suaves desde el centro hacia afuera.'],
+          ['Set 8 Brochas Rose Gold', 'Estuche completo de 8 brochas para rostro y ojos con virola metálica resistente y estuche viajero.', 'Usa las brochas grandes para polvos y rubor, y las de precisión para difuminar sombras y detalles en el lagrimal.'],
+          ['Brocha Polvo Suelto XL', 'Fibras largas y esponjosas que depositan polvo translúcido o compacto sin mover la base.', 'Toma polvo, sacude el exceso en el dorso de la mano y presiona suavemente en zona T y ojeras.'],
+          ['Brocha Angular Contorno', 'Corte biselado anatómico diseñado para esculpir pómulos, mandíbula y sienes con precisión.', 'Desliza justo debajo del hueso del pómulo siguiendo la línea natural y difumina hacia arriba.'],
+          ['Brocha Rubor Nube', 'Punta ovalada ultra suave que distribuye rubor en polvo o crema de manera uniforme y sin parches.', 'Sonríe ligeramente, toca las manzanas de las mejillas y barre hacia la sien con presión ligera.'],
+          ['Brocha Difuminadora Ojos 217', 'Cerdas flexibles en forma de flama para integrar transiciones de sombras en la cuenca del ojo.', 'Realiza movimientos de parabrisas de lado a lado sobre la cuenca hasta eliminar líneas marcadas.'],
+          ['Brocha Abanico Iluminador', 'Diseño fino en abanico que deposita el toque exacto de iluminador en polvo sin exceso de brillo.', 'Desliza de forma horizontal sobre lo alto del pómulo, puente nasal y arco de cupido.'],
+          ['Set 12 Brochas Salón Pro', 'Kit profesional de rostro completo con mango ergonómico balanceado y fibras hipoalergénicas.', 'Selecciona cada brocha según la textura: cerdas densas para crema y cerdas sueltas para polvo.']
+        ]
+      },
+      paletas: {
+        label: 'Paletas', prefix: 'OML-PAL', basePrice: 249,
+        names: [
+          ['Paleta Nude Esencial 9 Tonos', '9 tonos neutros cálidos entre mates cremosos y satinados suaves para el día a día.', 'Usa el beige mate en todo el párpado, marrón medio en la cuenca y champán al centro.'],
+          ['Paleta Sunset Terracota 12 Tonos', 'Tonos cobre, terracota, durazno y bronce inspirados en atardeceres cálidos.', 'Combina el tono durazno en la transición con el cobre metálico en el párpado móvil.'],
+          ['Paleta Berry Velvet 18 Tonos', 'Gama de rosas empolvados, frambuesa, ciruela y malva con acabado aterciopelado.', 'Profundiza la esquina externa con ciruela mate e ilumina el centro con rosa nacarado.'],
+          ['Paleta Universo Pro 24 Tonos', '24 tonos versátiles desde neutros fríos hasta metálicos intensos para looks editoriales.', 'Construye capas de menor a mayor intensidad y sella los metálicos con el dedo.'],
+          ['Paleta Rose Quartz 16 Tonos', 'Armonía romántica en cuarzo rosa, palo de rosa, topo y destellos perlados.', 'Difumina palo de rosa en el pliegue y presiona el tono cuarzo en el lagrimal.'],
+          ['Paleta Gold Rush 12 Tonos', 'Dorados antiguos, champán, miel y bronce con pigmentación de lámina metálica.', 'Humedece ligeramente la brocha con fijador para un efecto oro líquido intenso.'],
+          ['Paleta Vino & Terciopelo 12 Tonos', 'Tonos vino tinto, marsala, crema y bronce oscuro de textura ultracremosa.', 'Difumina marsala en la esquina externa e integra con crema mate bajo la ceja.'],
+          ['Paleta Aurora Boreal 16 Tonos', 'Sombras duocromo que cambian de tono según la luz en verdes, violetas y cobres.', 'Aplica con la yema del dedo en el centro del párpado para reflejo máximo.']
+        ]
+      },
+      labiales: {
+        label: 'Labiales', prefix: 'OML-LAB', basePrice: 149,
+        names: [
+          ['Labial Velvet Rose', 'Labial en barra acabado terciopelo semi-mate en tono rosa empolvado universal.', 'Aplica directo desde la barra o difumina con el dedo para un efecto natural.'],
+          ['Labial Mate Carmesí Clásico', 'Rojo carmesí vibrante de alta pigmentación y duración de hasta 10 horas.', 'Delinea primero el borde de los labios y rellena en una sola pasada pareja.'],
+          ['Labial Velvet Ámbar', 'Tono ámbar cálido aterciopelado con vitamina E para hidratación continua.', 'Aplica en el centro del labio y extiende hacia las comisuras.'],
+          ['Gloss Silk Cristal Miel', 'Brillo labial no pegajoso enriquecido con ácido hialurónico y reflejo espejo.', 'Úsalo solo para hidratar o encima de tu labial mate para dar volumen visual.'],
+          ['Labial Satín Vino Burdeos', 'Acabado satinado luminoso en tono vino profundo con manteca de karité.', 'Aplica en el centro y extiende hacia las comisuras con brocha para borde limpio.'],
+          ['Tinta Labial Frambuesa Agua', 'Tinte ligero base agua que tiñe los labios de forma natural sin transferirse.', 'Aplica dos toques en el centro del labio y presiona suavemente entre sí.'],
+          ['Labial Líquido Terracota Nude', 'Fórmula líquida ligera que seca en mate aterciopelado sin resecar.', 'Retira el exceso de la varita, aplica una capa fina y espera 30 segundos.'],
+          ['Labial Barra Nude Caramelo', 'Tono nude cálido perfecto para pieles medias y bronceadas, textura cremosa.', 'Combina con delineador café claro para un look años 90 moderno.']
+        ]
+      },
+      rubores: {
+        label: 'Rubores', prefix: 'OML-RUB', basePrice: 189,
+        names: [
+          ['Rubor Seda Rosa Pétalo', 'Polvo compacto ultrafino tono rosa pétalo que da rubor natural de mejillas sanas.', 'Sonríe ligeramente, toma poco producto y difumina hacia la sien.'],
+          ['Rubor Líquido Dewy Coral', 'Fórmula líquida pigmentada con acabado jugoso que dura hasta 12 horas.', 'Coloca un punto pequeño en cada mejilla y difumina rápido con brocha o dedos.'],
+          ['Rubor Horneado Terracota', 'Textura horneada mineral con vetas luminosas en tono terracota cálido.', 'Usa una brocha suelta para aplicar en capas suaves sobre pómulos y nariz.'],
+          ['Rubor Stick Cremoso Berry', 'Barra cremosa tono frutos rojos que se funde con el calor de la piel.', 'Desliza directo sobre la mejilla y difumina a toques suaves hacia arriba.'],
+          ['Rubor Mineral Canela Cálida', 'Tono canela mate perfecto para dar estructura y calidez natural.', 'Aplica en diagonal siguiendo el hueso del pómulo.'],
+          ['Rubor Mousse Albaricoque', 'Textura aireada crema-a-polvo en tono albaricoque suave sin sensación grasa.', 'Toma con la yema del dedo y aplica a toques sobre las manzanas de las mejillas.'],
+          ['Rubor Horneado Champán Rosé', 'Combina color rosado suave con brillo champán para ahorrar el iluminador.', 'Aplica en lo alto del pómulo con pasadas ascendentes ligeras.'],
+          ['Rubor Compacto Ciruela Intenso', 'Pigmento rico tono ciruela ideal para pieles medias a profundas.', 'Usa muy poca cantidad y construye la intensidad poco a poco.']
+        ]
+      },
+      iluminadores: {
+        label: 'Iluminadores', prefix: 'OML-ILU', basePrice: 199,
+        names: [
+          ['Iluminador Perla Champán', 'Polvo horneado de microperlas finas que aporta brillo húmedo sin partículas grandes.', 'Aplica con brocha abanico en lo alto del pómulo, puente nasal y arco de cupido.'],
+          ['Gotas Iluminadoras Sol Líquido', 'Suero iluminador dorado concentrado para mezclar con base o aplicar directo.', 'Deposita una gota en el pómulo y difumina con los dedos antes de sellar.'],
+          ['Iluminador Brisa Coral Glow', 'Destello cálido coral-dorado ideal para pieles medias y bronceadas.', 'Barre ligeramente sobre mejillas y clavículas para un efecto radiante.'],
+          ['Stick Iluminador Cristal Hielo', 'Bálsamo translúcido nacarado en barra para un efecto piel de cristal.', 'Aplica a toques suaves sobre pómulos y párpados sin arrastrar la base.'],
+          ['Paleta Iluminadores Duna & Gala', 'Trío de iluminadores en champán, oro rosa y bronce suave.', 'Usa un tono individual o mezcla los tres para un brillo multidimensional.'],
+          ['Iluminador Mochi Miel Dorada', 'Textura elástica tipo mochi que se funde al instante con brillo dorado.', 'Presiona con la yema del dedo sobre pómulos y lagrimal.'],
+          ['Bruma Fijadora Glow Aura', 'Spray fijador ultrafino con microdestellos perlados que prolonga el maquillaje.', 'Agita bien antes de usar y rocía a 25 cm del rostro en forma de X.'],
+          ['Iluminador Compacto Luna Fría', 'Tono perla plateada con matiz lavanda para subtonos fríos.', 'Aplica en el lagrimal, arco de la ceja y parte alta del pómulo.']
+        ]
+      }
+    };
+
+    const SHADE_EDITIONS = ['Clásico', 'Edición Luxe', 'Velvet', 'Satinado', 'Glow', 'Mineral', 'Pro', 'Diamante'];
+    const ALL_PRODUCTS = [];
+    const CAT_KEYS = Object.keys(CATALOG_SEEDS);
+    for (let i = 1; i <= 62; i++) {
+      CAT_KEYS.forEach(catKey => {
+        const cat = CATALOG_SEEDS[catKey];
+        const seed = cat.names[(i - 1) % cat.names.length];
+        const suffix = i <= cat.names.length ? '' : ' • ' + SHADE_EDITIONS[(i - 1) % SHADE_EDITIONS.length] + ' #' + i;
+        const sku = `${cat.prefix}-${String(i).padStart(4, '0')}`;
+        const imgs = CAT_IMAGES[catKey];
+        ALL_PRODUCTS.push({
+          sku,
+          category: catKey,
+          categoryLabel: cat.label,
+          name: seed[0] + suffix,
+          brief: seed[1],
+          howToUse: seed[2],
+          price: cat.basePrice + ((i * 17) % 140),
+          img1: imgs[(i - 1) % imgs.length],
+          img2: imgs[i % imgs.length]
+        });
+      });
+    }
+
+    // Catalog State & Rendering
+    const PAGE_SIZE = 8;
+    let currentCategory = 'todos';
+    let currentSearch = '';
+    let currentPage = 1;
+    let activeProductModal = null;
+    let productModalShowingAlt = false;
+
+    function getFilteredProducts() {
+      return ALL_PRODUCTS.filter(p => {
+        const matchCat = currentCategory === 'todos' || p.category === currentCategory;
+        const matchSearch = !currentSearch ||
+          p.name.toLowerCase().includes(currentSearch) ||
+          p.sku.toLowerCase().includes(currentSearch) ||
+          p.categoryLabel.toLowerCase().includes(currentSearch);
+        return matchCat && matchSearch;
+      });
+    }
+
+    function renderCatalog() {
+      const filtered = getFilteredProducts();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      const grid = document.getElementById('catalogo');
+      grid.innerHTML = '';
+
+      if (pageItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full p-8 rounded-xl bg-light-surface-container-low border border-light-outline-variant text-center">
+            <p class="font-headline text-title-lg text-light-primary">No se encontraron productos</p>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1">Intenta con otro término o selecciona otra categoría.</p>
+          </div>
+        `;
+      } else {
+        pageItems.forEach(p => {
+          const card = document.createElement('article');
+          card.className = 'rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col justify-between h-full';
+          card.innerHTML = `
+            <div>
+              <div class="relative aspect-square bg-light-surface-container-low overflow-hidden cursor-pointer" onclick="openProductModal('${p.sku}')">
+                <img src="${p.img1}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-image-swap hover:scale-105">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant font-body text-label-sm text-light-primary">${p.categoryLabel}</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1.5">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">${p.sku}</span>
+                <h3 onclick="openProductModal('${p.sku}')" class="font-body text-title-md text-light-on-surface hover:text-light-primary cursor-pointer">${p.name}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">${p.brief}</p>
+              </div>
+            </div>
+            <div class="p-4 pt-0 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-title-lg text-light-primary tabular-nums">$${p.price}.00 MXN</span>
+                <button type="button" onclick="openProductModal('${p.sku}')" class="font-body text-label-sm text-light-secondary underline">Ver detalle</button>
+              </div>
+              <button type="button" onclick="addToCart('${p.sku}', '${p.name.replace(/'/g, "\\'")}', ${p.price})" class="w-full py-2 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                Agregar al carrito
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      const showingFrom = filtered.length === 0 ? 0 : startIdx + 1;
+      const showingTo = Math.min(startIdx + PAGE_SIZE, filtered.length);
+      document.getElementById('catalogStats').textContent = `Mostrando ${showingFrom}–${showingTo} de ${filtered.length} productos • Página ${currentPage} de ${totalPages}`;
+      document.getElementById('pageIndicator').textContent = `Página ${currentPage} de ${totalPages}`;
+      document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+      document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+    }
+
+    // Product Modal
+    function openProductModal(sku) {
+      const prod = ALL_PRODUCTS.find(p => p.sku === sku);
+      if (!prod) return;
+      activeProductModal = prod;
+      productModalShowingAlt = false;
+      document.getElementById('modalCatBadge').textContent = prod.categoryLabel;
+      document.getElementById('modalTitle').textContent = prod.name;
+      document.getElementById('modalSkuPrice').textContent = `${prod.sku} • $${prod.price}.00 MXN`;
+      document.getElementById('modalMainImg').src = prod.img1;
+      document.getElementById('modalMainImg').alt = prod.name;
+      document.getElementById('modalBriefDesc').textContent = prod.brief;
+      document.getElementById('modalHowToUse').textContent = prod.howToUse;
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    document.getElementById('closeProductModalBtn').addEventListener('click', () => {
+      document.getElementById('productModal').classList.add('hidden');
+    });
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') document.getElementById('productModal').classList.add('hidden');
+    });
+    document.getElementById('modalToggleImgBtn').addEventListener('click', () => {
+      if (!activeProductModal) return;
+      productModalShowingAlt = !productModalShowingAlt;
+      document.getElementById('modalMainImg').src = productModalShowingAlt ? activeProductModal.img2 : activeProductModal.img1;
+    });
+    document.getElementById('modalAddCartBtn').addEventListener('click', () => {
+      if (!activeProductModal) return;
+      addToCart(activeProductModal.sku, activeProductModal.name, activeProductModal.price);
+      document.getElementById('productModal').classList.add('hidden');
+    });
+
+    // Gallery Interactive
+    function toggleTileImage(tile) {
+      const img1 = tile.querySelector('.tile-img-1');
+      const img2 = tile.querySelector('.tile-img-2');
+      const showingSecond = img2.classList.contains('opacity-100');
+      img2.classList.toggle('opacity-100', !showingSecond);
+      img1.classList.toggle('opacity-0', !showingSecond);
+    }
+
+    const CATEGORY_INFO_DATA = {
+      brochas: {
+        title: 'Set de Brochas Profesionales',
+        imgA: 'https://lh3.googleusercontent.com/aida/ALJJyrA2zuBKsXTo0tQODiyIRr4FspFBCDVIoyS39h5cb-8opZ57tkhR2LW1FGeJlGrHr-LhJQUkx8fiZ6ZchazenpCR5QKpnpK1HbYMitlajGURBpQk2qp5Ep1nWZd2H2hrkWKKP4HQGzeEDyW9i7c_5SlzJr8KZQ-QVrOPCAn6viTcmWL48lNYMN1X1RTZNbdWsrUECWdowkHHdjQDpjZDmedkHPWQX5t0kX_-19ONIdwxFe0HrA',
+        imgB: 'https://lh3.googleusercontent.com/aida/ALJJyrB2NuEQWRGOUdbikTFAZ1PstYPvSQhryJGyucrvi8jvUyaapVUdTeUF49wvDfqOdvmoVXuqzqu25W8krWIEXYhFNd4pgsQgT5VFg6a9ws5EjSQzqutaZ-Rw116-sNqruog6dbDt1CZQy2pCwx_ED7bH3ordgU-IePJlFXI1eyIrg5aYsdNKAXYtYdKsrim37KkX41NtkZ9T9XhmzDDnevmd4BpOCsf_9yZbFb7O3QXksF28dw',
+        desc: '62 brochas individuales y sets completos con fibras sintéticas veganas ultrasuaves para base, polvo, rubor, contorno, ojos, cejas y labios.',
+        usage: 'Usa cerdas densas y planas para productos líquidos o en crema, y cerdas sueltas o biseladas para polvos, rubor e iluminador.'
+      },
+      paletas: {
+        title: 'Paletas de Sombras',
+        imgA: 'https://lh3.googleusercontent.com/aida/ALJJyrD0AgQMsVC2xjIN7itznx66GEWeWxlPIGyjHzP2HwympYe1EyBruAmZVu4tQVM4PhYzeNp06e3GlhzQ_SsBR3Uvyn-5BzxMnbbrSS5T1WKZ56q-EEKZxR6M69W2Z1R3UqHnZEztT559k6cW96kAT81pihPkDem2UV0W9gCklI4E2l7vHQPOInxN5joBtjUU6DR27W7Em2ScmTJTdTe6GyUPXpGZRlMh3ZUGakqxGbgJLpT3JA',
+        imgB: 'https://lh3.googleusercontent.com/aida/ALJJyrDolsGi16CUHDmrLxmyjr6TnH_yl8QrVKWRmg30FU0OZlu69Ogmd33Ijsuu6wAWQQFe13kr8aaoXVXdjnmzUqbEST_fdEGnkECkoR0ebcfy2XnfxpihxAP1ZeltOaTqEFbtSXVCjdbRCrshK1qSPmPY2V_Z0fNRrhm5S8TqMe5Eq-xae23f33nks05_pP0IWkshUtmAjn_WbfeU5bUKhQLb3ysLI7gNAkqQeDOY9xXJYOPG2CyK',
+        desc: '62 paletas únicas desde cuartetos compactos hasta ediciones de 24 tonos con acabados mate aterciopelado, satinado, metálico y duocromo.',
+        usage: 'Aplica tonos mate claros para transición en la cuenca y presiona los tonos metálicos o shimmer en el párpado móvil con el dedo o brocha plana.'
+      },
+      labiales: {
+        title: 'Labiales, Tintas y Glosses',
+        imgA: 'https://lh3.googleusercontent.com/aida/ALJJyrBKQaP1UGZ3GPpWLu_gxKVkI6UZ0DzF_ut1SMspcslEiyGJyYiDfIszZFKc_--Ljok5dqe5R-pqNVbza3k1O2Z-GIhiSlhrvJPsidTtk-55Y-WnlsTeedeX0-WH_Q8G7L7w1syAaZ18pDa3y9Q0e4VwMoGTp2Xzmd3JjCV-VPb1qVO3Kt-M-SVzPfSs_aCmhARhvCO_SKfPYoSIDKtbyu0IQmTpECq4TRH2_v5fBvZ_g5GGrAU',
+        imgB: 'https://lh3.googleusercontent.com/aida/ALJJyrCy0xQKoGzx08ibHO0AoDE6UklB7MnCh9uZvlohKPmrPCUNSMfVVpBvh4__4HIHsg92UJ85VwSy0EZkSko5yhv3FNEIJjagCh6UA5lCpb8XhIuljyoIjub17dsN_HfL04v-LQkxm49LCFmCUmKx1F5XS5pLshTinRBCBVzDS-fl18k4S-3cUCD6NSYVr-Wex3FgJO_Ix4Xt7Qz9F7j78K4JyC8yvYt_1k04zZLlkFBgippxCw',
+        desc: '62 opciones distintas entre labiales velvet, mate de larga duración, gloss efecto espejo, aceites hidratantes, tintas coreanas y perfiladores.',
+        usage: 'Exfolia e hidrata tus labios antes de aplicar; delinea el arco de cupido para definir y rellena desde el centro hacia las comisuras.'
+      },
+      rubores: {
+        title: 'Rubores en Polvo, Crema y Líquidos',
+        imgA: 'https://lh3.googleusercontent.com/aida/ALJJyrDrTbB25aAr75ANZAVdpb1DDdILbENSJQHjnKmvvsn9I7QnNOX4E_MgOOO2tJecpcjs0-sXcnQ81SSrSFrKJOwr7c6GBHeyPkw99kM7z5GGdaB0EaTMgPnzFlMekF5S0OM281tlUsEXteyLIDqcTYlfFkEeg1QNn4tlxxvIOBPHM1F7YBr-0v_Ac--0zTRPQm4BxPxDxt1TE6vfAh0bLkQ5cFQGfO47HOHIa1JoYd0ShVC2',
+        imgB: 'https://lh3.googleusercontent.com/aida/ALJJyrCm45ZOzHz2mZfQfeEF_qLrI9NBYJPR8O4Cmfv8KnOo6p-cXQK7NYVJ2Rqo3FoJ0cYToKQ_WQrXFhLP5LD94nU2FpaoigAYOjYJlxfuKJCCNAoQdemNjAaWozYRpu7iXi0q959eQgvdtOR2m883Hx50qii_z9tgsksPByBs5wk2CUDSv_PuPbV9gJCqDYjoqoHjy4ZxIrrfgHS8rYYFUAq7luF5MeCOx18ZKYXaYTPwoTLl',
+        desc: '62 rubores únicos en polvo seda, líquido dewy, mousse, barra cremosa, horneado mineral y dúos coordinados para todo subtono de piel.',
+        usage: 'Aplica en las manzanas de las mejillas y difumina en dirección ascendente hacia la sien para un efecto fresco y estilizado.'
+      },
+      iluminadores: {
+        title: 'Iluminadores Glow y Brumas',
+        imgA: 'https://lh3.googleusercontent.com/aida/ALJJyrADzsbaKqBvvkpLc9h85P6leFvsrvkqDM_wYFIa7fooH7Qwiq-BvB1dk8ktnrQOHN2rBa8qSjHoTA20KTZ46adaJS33j6FYYWRYq-R5Dyoo-xWC2YNsfHeIva9FRFFPsDtjxFVzJJ-1Uuh2sew1IiU-yR6Ih1XSzn6YkM1wXDwtyGiyS8Rhn2mGiAfWSI01WIhbzx3laJWsJcRTgS16W8R74e4FzGlQ8Q9MTsS6f6Rn66N5Wj2DH0Z5',
+        imgB: 'https://lh3.googleusercontent.com/aida/ALJJyrD61AQoKelao148R6v3aUBj2sqj1VCrcG4Y0EYebXrGrpcLonUVyLWYfsyeH1weTGPUC-B-YV0kWwA0xfkgnjf9iJ2Act9zcC6ahS77Bs_f2H7Y0dc1u337PGIvzOn8pNKsUWyvi0Rga0PipaKqVvhgaKZOqcZKcHtHEIvl-LdQw-dToqymSGXDTBriuedd__EoFQxUF5k474qCf6fdjNQMDg989OUdjAZQ_djc2w7JESE',
+        desc: '62 iluminadores únicos en polvo compacto, gotas líquidas, stick perla, jelly mochi, bálsamo cristal y aceites iluminadores faciales y corporales.',
+        usage: 'Deposita en los puntos altos donde incide la luz natural: pómulos, puente de la nariz, arco de cupido y lagrimal.'
+      }
+    };
+
+    let activeCatModalKey = null;
+    let catModalShowingB = false;
+    function openCategoryModal(catKey) {
+      const info = CATEGORY_INFO_DATA[catKey];
+      if (!info) return;
+      activeCatModalKey = catKey;
+      catModalShowingB = false;
+      document.getElementById('catModalTitle').textContent = info.title;
+      document.getElementById('catModalMainImg').src = info.imgA;
+      document.getElementById('catModalDesc').textContent = info.desc;
+      document.getElementById('catModalUsage').textContent = info.usage;
+      document.getElementById('categoryModal').classList.remove('hidden');
+    }
+
+    document.getElementById('closeCategoryModalBtn').addEventListener('click', () => {
+      document.getElementById('categoryModal').classList.add('hidden');
+    });
+    document.getElementById('categoryModal').addEventListener('click', (e) => {
+      if (e.target.id === 'categoryModal') document.getElementById('categoryModal').classList.add('hidden');
+    });
+    document.getElementById('catModalToggleImgBtn').addEventListener('click', () => {
+      if (!activeCatModalKey) return;
+      catModalShowingB = !catModalShowingB;
+      const info = CATEGORY_INFO_DATA[activeCatModalKey];
+      document.getElementById('catModalMainImg').src = catModalShowingB ? info.imgB : info.imgA;
+    });
+    document.getElementById('catModalExploreBtn').addEventListener('click', () => {
+      if (!activeCatModalKey) return;
+      document.getElementById('categoryModal').classList.add('hidden');
+      const targetBtn = document.querySelector(`.cat-btn[data-cat="${activeCatModalKey}"]`);
+      if (targetBtn) targetBtn.click();
+      document.getElementById('categorias').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    let allSwatchesActive = false;
+    document.getElementById('toggleAllSwatchesBtn').addEventListener('click', () => {
+      allSwatchesActive = !allSwatchesActive;
+      document.querySelectorAll('.gallery-tile').forEach(tile => {
+        tile.querySelector('.tile-img-2').classList.toggle('opacity-100', allSwatchesActive);
+        tile.querySelector('.tile-img-1').classList.toggle('opacity-0', allSwatchesActive);
+      });
+    });
+
+    // Cart with persistence
+    let cart = safeGet('oml_cart', [
+      { sku: 'OML-BRU-0001', name: 'Brocha Kabuki Dome Pro', price: 206, qty: 1 },
+      { sku: 'OML-LAB-0003', name: 'Labial Velvet Ámbar', price: 188, qty: 1 }
+    ]);
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartCountBadge');
+      const totalOut = document.getElementById('cartTotalOut');
+      const expressTotalOut = document.getElementById('expressTotalOut');
+      let total = 0;
+      let count = 0;
+
+      container.innerHTML = '';
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant text-center py-6">Tu carrito está vacío. Agrega productos del catálogo.</p>`;
+      } else {
+        cart.forEach((item, idx) => {
+          total += item.price * item.qty;
+          count += item.qty;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant';
+          row.innerHTML = `
+            <div>
+              <p class="font-body text-body-md text-light-on-surface">${item.name}</p>
+              <p class="font-mono text-mono-md text-light-on-surface-variant">${item.sku} • $${item.price}.00 MXN</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-light-surface-container text-light-primary font-body">-</button>
+              <span class="font-mono text-mono-md tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-light-surface-container text-light-primary font-body">+</button>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      safeSet('oml_cart', cart);
+      badge.textContent = count;
+      totalOut.textContent = `$${total.toFixed(2)} MXN`;
+      if (expressTotalOut) expressTotalOut.textContent = `$${total.toFixed(2)} MXN`;
+    }
+
+    function addToCart(sku, name, price) {
+      const found = cart.find(i => i.sku === sku);
+      if (found) found.qty += 1;
+      else cart.push({ sku, name, price, qty: 1 });
+      renderCart();
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function updateQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    });
+
+    // Category filter & Pagination
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        currentPage = 1;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change';
+        });
+        btn.className = 'cat-btn px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-transform duration-state-change active:scale-95';
+        renderCatalog();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      currentSearch = e.target.value.trim().toLowerCase();
+      currentPage = 1;
+      renderCatalog();
+    });
+    document.getElementById('prevPageBtn').addEventListener('click', () => {
+      if (currentPage > 1) { currentPage--; renderCatalog(); }
+    });
+    document.getElementById('nextPageBtn').addEventListener('click', () => {
+      currentPage++; renderCatalog();
+    });
+
+    // Test de Color Pro
+    const TONE_PROFILES = {
+      'Cálido': {
+        advice: 'Te favorecen los tonos dorados, terracota, durazno, miel y bronce que iluminan tu calidez natural.',
+        swatches: [
+          { name: 'Terracota Miel', hex: '#C46D53' },
+          { name: 'Durazno Dorado', hex: '#E39A7B' },
+          { name: 'Champán Cálido', hex: '#E6C39C' },
+          { name: 'Canela Velvet', hex: '#8C4A38' }
+        ],
+        shades: ['Ámbar', 'Canela', 'Miel']
+      },
+      'Frío': {
+        advice: 'Los tonos ciruela, malva, rosa frío, perla y plata resaltan tu piel y aportan frescura inmediata.',
+        swatches: [
+          { name: 'Ciruela Real', hex: '#5E1943' },
+          { name: 'Rosa Cuarzo', hex: '#D48A9E' },
+          { name: 'Lavanda Perla', hex: '#C7B8EA' },
+          { name: 'Vino Frío', hex: '#7A2848' }
+        ],
+        shades: ['Vino', 'Ciruela', 'Luna']
+      },
+      'Neutro': {
+        advice: 'Tienes el equilibrio perfecto: puedes combinar tonos rosados suaves, nude champán y coral satinado.',
+        swatches: [
+          { name: 'Nude Champán', hex: '#D8B4A0' },
+          { name: 'Coral Suave', hex: '#DE7F72' },
+          { name: 'Rosa Palo', hex: '#B8767D' },
+          { name: 'Brisa Perla', hex: '#EBD9CE' }
+        ],
+        shades: ['Rose', 'Coral', 'Brisa']
+      },
+      'Oliva': {
+        advice: 'Los tonos salvia, bronce suave, malva tostado y dorado champán armonizan con tu matiz oliva.',
+        swatches: [
+          { name: 'Salvia Dorado', hex: '#6B8B83' },
+          { name: 'Bronce Duna', hex: '#B4845C' },
+          { name: 'Malva Tostado', hex: '#996678' },
+          { name: 'Gala Champán', hex: '#DFC7A7' }
+        ],
+        shades: ['Terracota', 'Albaricoque', 'Duna']
+      }
+    };
+
+    let lastComputedMatch = { id: 'OML-MATCH-742', tone: 'Neutro' };
+
+    document.getElementById('calcMatchBtn').addEventListener('click', () => {
+      const votes = [
+        document.getElementById('qVenas').value,
+        document.getElementById('qJoyeria').value,
+        document.getElementById('qSol').value
+      ];
+      const piel = document.getElementById('qPiel').value;
+      const acabado = document.getElementById('qAcabado').value;
+
+      const counts = { 'Cálido': 0, 'Frío': 0, 'Neutro': 0, 'Oliva': 0 };
+      votes.forEach(v => counts[v]++);
+      let winner = 'Neutro';
+      let maxV = 0;
+      for (const [k, v] of Object.entries(counts)) {
+        if (v > maxV) { maxV = v; winner = k; }
+      }
+
+      const profile = TONE_PROFILES[winner];
+      const code = 'OML-MATCH-' + Math.floor(100 + Math.random() * 900);
+      lastComputedMatch = { id: code, tone: winner };
+
+      document.getElementById('matchToneOut').textContent = `${winner} (${piel} • ${acabado})`;
+      document.getElementById('matchAdviceOut').textContent = profile.advice;
+      document.getElementById('matchIdOut').textContent = code;
+
+      document.getElementById('matchSwatchesOut').innerHTML = profile.swatches.map(s => `
+        <div class="flex items-center gap-3 p-2.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <span class="w-8 h-8 rounded-full border border-light-outline-variant shrink-0" style="background-color: ${s.hex};"></span>
+          <span class="font-body text-label-sm text-light-on-surface">${s.name}</span>
+        </div>
+      `).join('');
+
+      const recs = [
+        ALL_PRODUCTS.find(p => p.category === 'labiales' && p.name.includes(profile.shades[0])) || ALL_PRODUCTS.find(p => p.category === 'labiales'),
+        ALL_PRODUCTS.find(p => p.category === 'rubores' && p.name.includes(profile.shades[1])) || ALL_PRODUCTS.find(p => p.category === 'rubores'),
+        ALL_PRODUCTS.find(p => p.category === 'iluminadores' && p.name.includes(profile.shades[2])) || ALL_PRODUCTS.find(p => p.category === 'iluminadores')
+      ];
+
+      document.getElementById('matchProductsOut').innerHTML = recs.map(p => `
+        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${p.img1}" alt="${p.name}" class="w-16 h-16 rounded-md object-cover shrink-0">
+            <div>
+              <p class="font-body text-label-sm text-light-secondary">${p.categoryLabel}</p>
+              <button type="button" onclick="openProductModal('${p.sku}')" class="text-left font-body text-title-md text-light-on-surface hover:text-light-primary hover:underline block">
+                ${p.name}
+              </button>
+              <p class="font-mono text-mono-md text-light-primary">$${p.price}.00 MXN</p>
+            </div>
+          </div>
+          <button type="button" onclick="addToCart('${p.sku}', '${p.name.replace(/'/g, "\\'")}', ${p.price})" class="w-full py-1.5 px-3 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-primary-container">
+            Agregar recomendado
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('matchResultBox').classList.remove('hidden');
+    });
+
+    // LocalStorage Records Management (No Database Required)
+    let savedClients = safeGet('oml_clientes', [
+      { id: 'OML-CLI-101', nombre: 'Sofía', paterno: 'Hernández', materno: 'López', fecha: '2026-12-01', subtono: 'Cálido', telefono: '5512345678' }
+    ]);
+    let savedMatches = safeGet('oml_matches', [
+      { id: 'OML-MATCH-508', nombre: 'Sofía', paterno: 'Hernández', materno: 'López', fecha: '2026-12-01', subtono: 'Cálido', telefono: '5512345678' }
+    ]);
+    let savedOrders = safeGet('oml_pedidos', [
+      { id: 'OML-PED-304', nombre: 'Sofía', paterno: 'Hernández', materno: 'López', fecha: '2026-12-05', tipo: 'Envío Express', telefono: '5512345678', total: '$394.00 MXN' }
+    ]);
+    let activeRecordsTab = 'clientes';
+
+    function renderRecords() {
+      document.getElementById('countClientes').textContent = savedClients.length;
+      document.getElementById('countMatch').textContent = savedMatches.length;
+      document.getElementById('countPedidos').textContent = savedOrders.length;
+
+      const container = document.getElementById('recordsTableContainer');
+      const data = activeRecordsTab === 'clientes' ? savedClients : (activeRecordsTab === 'beautymatch' ? savedMatches : savedOrders);
+
+      if (data.length === 0) {
+        container.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant py-6 text-center">No hay registros guardados aún en esta sección.</p>`;
+        return;
+      }
+
+      const extraColHeader = activeRecordsTab === 'pedidos' ? 'Entrega / Total' : 'Subtono';
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-body text-label-sm">
+              <th class="py-2.5 px-3">ID</th>
+              <th class="py-2.5 px-3">Nombre Completo</th>
+              <th class="py-2.5 px-3">Fecha</th>
+              <th class="py-2.5 px-3">${extraColHeader}</th>
+              <th class="py-2.5 px-3">Teléfono</th>
+              <th class="py-2.5 px-3 text-right">Acción</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+            ${data.map((row, idx) => `
+              <tr>
+                <td class="py-2.5 px-3 font-mono text-mono-md text-light-primary whitespace-nowrap">${row.id}</td>
+                <td class="py-2.5 px-3 text-light-on-surface">${row.nombre} ${row.paterno} ${row.materno}</td>
+                <td class="py-2.5 px-3 font-mono text-mono-md tabular-nums">${row.fecha}</td>
+                <td class="py-2.5 px-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+                    ${activeRecordsTab === 'pedidos' ? `${row.tipo} (${row.total})` : row.subtono}
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-mono text-mono-md tabular-nums">${row.telefono}</td>
+                <td class="py-2.5 px-3 text-right">
+                  <button type="button" onclick="deleteRecord('${activeRecordsTab}', ${idx})" class="text-light-error hover:underline font-body text-label-sm">Eliminar</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function deleteRecord(tab, idx) {
+      if (tab === 'clientes') { savedClients.splice(idx, 1); safeSet('oml_clientes', savedClients); }
+      else if (tab === 'beautymatch') { savedMatches.splice(idx, 1); safeSet('oml_matches', savedMatches); }
+      else { savedOrders.splice(idx, 1); safeSet('oml_pedidos', savedOrders); }
+      renderRecords();
+    }
+
+    document.querySelectorAll('.reg-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRecordsTab = btn.dataset.tab;
+        document.querySelectorAll('.reg-tab-btn').forEach(b => {
+          b.className = 'reg-tab-btn px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-sm';
+        });
+        btn.className = 'reg-tab-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm';
+        renderRecords();
+      });
+    });
+
+    // Client Registration Form
+    document.getElementById('clientRegisterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const today = new Date().toISOString().split('T')[0];
+      const newClient = {
+        id: 'OML-CLI-' + Math.floor(100 + Math.random() * 900),
+        nombre: document.getElementById('regNombre').value.trim(),
+        paterno: document.getElementById('regPaterno').value.trim(),
+        materno: document.getElementById('regMaterno').value.trim(),
+        fecha: today,
+        subtono: document.getElementById('regSubtono').value,
+        telefono: document.getElementById('regTelefono').value.trim()
+      };
+      savedClients.unshift(newClient);
+      safeSet('oml_clientes', savedClients);
+      e.target.reset();
+      const fb = document.getElementById('regFeedback');
+      fb.textContent = `Registro guardado con éxito (${newClient.id}). Tus datos permanecen guardados localmente.`;
+      fb.classList.remove('hidden');
+      document.querySelector('.reg-tab-btn[data-tab="clientes"]').click();
+    });
+
+    // Beauty Match Save Form
+    document.getElementById('saveBeautyMatchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const today = new Date().toISOString().split('T')[0];
+      const entry = {
+        id: lastComputedMatch.id,
+        nombre: document.getElementById('bmNombre').value.trim(),
+        paterno: document.getElementById('bmPaterno').value.trim(),
+        materno: document.getElementById('bmMaterno').value.trim(),
+        fecha: today,
+        subtono: lastComputedMatch.tone,
+        telefono: document.getElementById('bmTelefono').value.trim()
+      };
+      savedMatches.unshift(entry);
+      safeSet('oml_matches', savedMatches);
+      e.target.reset();
+      const fb = document.getElementById('bmFeedback');
+      fb.textContent = `Beauty Match ${entry.id} (${entry.subtono}) guardado en el historial local.`;
+      fb.classList.remove('hidden');
+      renderRecords();
+    });
+
+    // Pedido Express Modal & Form
+    function openExpressModal() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+      document.getElementById('expressModal').classList.remove('hidden');
+      document.getElementById('expFecha').value = new Date().toISOString().split('T')[0];
+    }
+    document.getElementById('openExpressBtn').addEventListener('click', openExpressModal);
+    document.getElementById('cartGoExpressBtn').addEventListener('click', openExpressModal);
+    document.getElementById('closeExpressModalBtn').addEventListener('click', () => {
+      document.getElementById('expressModal').classList.add('hidden');
+    });
+    document.getElementById('expressModal').addEventListener('click', (e) => {
+      if (e.target.id === 'expressModal') document.getElementById('expressModal').classList.add('hidden');
+    });
+
+    document.getElementById('expressOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const order = {
+        id: 'OML-PED-' + Math.floor(100 + Math.random() * 900),
+        nombre: document.getElementById('expNombre').value.trim(),
+        paterno: document.getElementById('expPaterno').value.trim(),
+        materno: document.getElementById('expMaterno').value.trim(),
+        fecha: document.getElementById('expFecha').value,
+        tipo: document.getElementById('expTipo').value,
+        telefono: document.getElementById('expTelefono').value.trim(),
+        total: document.getElementById('cartTotalOut').textContent
+      };
+      savedOrders.unshift(order);
+      safeSet('oml_pedidos', savedOrders);
+      e.target.reset();
+      const fb = document.getElementById('expressFeedback');
+      fb.textContent = `Pedido Express ${order.id} confirmado (${order.tipo}) por ${order.total}. Guardado en el historial local.`;
+      fb.classList.remove('hidden');
+      renderRecords();
+    });
+
+    // Export JSON backup
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const payload = { clientes: savedClients, beauty_match: savedMatches, pedidos_express: savedOrders };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ohmylook_registros.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Hero Carousel
+    const HERO_CAPTIONS = [
+      'Set de Brochas Glam Champán • Colección Principal',
+      'Probando Rubor Seda con Brocha Kabuki',
+      'Swatches reales en piel de Paletas 15 Tonos',
+      'Probando Labial Velvet Ciruela en vivo',
+      'Efecto Glow Champán con Brocha Abanico'
+    ];
+    let currentHeroSlide = 0;
+    function setHeroSlide(idx) {
+      currentHeroSlide = idx;
+      document.querySelectorAll('.hero-slide').forEach((img, i) => {
+        img.classList.toggle('opacity-100', i === idx);
+        img.classList.toggle('opacity-0', i !== idx);
+      });
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        dot.classList.toggle('border-2', i === idx);
+        dot.classList.toggle('border-light-primary', i === idx);
+        dot.classList.toggle('border', i !== idx);
+        dot.classList.toggle('border-light-outline-variant', i !== idx);
+      });
+      document.getElementById('heroSlideCaption').textContent = HERO_CAPTIONS[idx];
+    }
+    setInterval(() => setHeroSlide((currentHeroSlide + 1) % 5), 3500);
+
+    // Initialize
+    renderCatalog();
+    renderCart();
+    renderRecords();
+  </script>
+
+
+</body></html>
